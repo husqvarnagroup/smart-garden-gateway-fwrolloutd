@@ -32,7 +32,7 @@ lazy_static = { version = "1.4", default-features = false }
 lwm2m = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", default-features = false }
 num-traits = { version = "0.2", default-features = false }
 rand = { version = "0.8", default-features = false, features = ["std", "std_rng"] }
-reqwest = { version = "0.12.12", default-features = false, features = ["default-tls", "gzip", "http2", "json", "stream"] }
+reqwest = { version = "0.12.12", default-features = false, features = ["default-tls", "gzip", "json", "stream"] }
 serde = { version = "1.0", default-features = false, features = ["derive", "std"] }
 serde_json = { version = "1.0", default-features = false, features = ["std"] }
 serde_yaml = { version = "0.9", default-features = false }

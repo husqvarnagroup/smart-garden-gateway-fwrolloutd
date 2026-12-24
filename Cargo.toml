@@ -10,12 +10,13 @@ repository = "https://github.com/husqvarnagroup/smart-garden-gateway-fwrolloutd"
 license-file = "LICENSE"
 rust-version = "1.75.0"
 
+[lib]
+name = "fwrolloutd"
+path = "src/lib.rs"
+
 [[bin]]
 name = "fwrolloutd"
 path = "src/main.rs"
-
-[lib]
-path = "lib/ipso_registry.rs"
 
 [dependencies]
 anyhow = { version = "1.0", default-features = false, features = ["std"] }

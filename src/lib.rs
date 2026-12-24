@@ -2,9 +2,12 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+mod ipso_registry;
+
+pub use ipso_registry::IpsoRegistry;
+
 use anyhow::anyhow;
 use anyhow::Context as _;
-use fwrolloutd::IpsoRegistry;
 use num_traits::FromPrimitive as _;
 use rand::seq::SliceRandom as _;
 use rand::Rng as _;
@@ -735,14 +738,6 @@ impl Device {
     }
 }
 
-#[derive(argh::FromArgs)]
-/// firmware rollout service
-struct Args {
-    /// tenant override
-    #[argh(option, short = 't')]
-    tenant: Option<String>,
-}
-
 async fn make_reqservice(req_service_config: ReqServiceConfig) -> sg_ipc::ReqService {
     let mut attempt: u32 = 0;
     loop {
@@ -970,8 +965,38 @@ async fn handle_ipc_request(
     }
 }
 
-#[tokio::main(flavor = "current_thread")]
-async fn main() -> anyhow::Result<()> {
+#[derive(argh::FromArgs)]
+/// firmware rollout service
+struct Args {
+    /// tenant override
+    #[argh(option, short = 't')]
+    tenant: Option<String>,
+}
+
+fn parse_args(args: &[String]) -> Args {
+    let strs: Vec<&str> = args.iter().map(String::as_str).collect();
+    <Args as argh::FromArgs>::from_args(&strs[..1], &strs[1..]).unwrap_or_else(|early_exit| {
+        std::process::exit(match early_exit.status {
+            Ok(()) => {
+                println!("{}", early_exit.output);
+                0
+            }
+            Err(()) => {
+                eprintln!(
+                    "{}\nRun {} --help for more information.",
+                    early_exit.output, strs[0]
+                );
+                1
+            }
+        })
+    })
+}
+
+/// Runs the firmware rollout daemon until an unrecoverable error occurs.
+/// We are parsing the command-line arguments here and not `in main()`. This will
+/// enable the possible future implementation of a multi-call binary with multiple
+/// of our Rust services.
+pub async fn run(args: &[String]) -> anyhow::Result<()> {
     gardenalog::init_tracing();
 
     let span = tracing::span!(tracing::Level::INFO, "fwrolloutd", activity=%"fota");
@@ -979,7 +1004,7 @@ async fn main() -> anyhow::Result<()> {
 
     tracing::info!("Started");
 
-    let args: Args = argh::from_env();
+    let args = parse_args(args);
     *TENANT.lock().unwrap() = args.tenant;
 
     // NOTE: Due to the default impl of `Config` this is blocking.
@@ -1161,6 +1186,16 @@ mod tests {
     }
     ]
 }"#;
+
+    #[test]
+    fn parse_args_reads_tenant_option() {
+        let args = super::parse_args(&[
+            "fwrolloutd".to_string(),
+            "-t".to_string(),
+            "acme".to_string(),
+        ]);
+        assert_eq!(args.tenant.as_deref(), Some("acme"));
+    }
 
     #[test]
     fn parse_index_v2_json() {

@@ -10,7 +10,7 @@ use anyhow::anyhow;
 use anyhow::Context as _;
 use num_traits::FromPrimitive as _;
 use rand::seq::SliceRandom as _;
-use rand::Rng as _;
+use rand::RngExt as _;
 use reqwest::Client;
 use std::path::PathBuf;
 
@@ -291,9 +291,7 @@ impl<'a> ImageIndex<'a> {
                 .unwrap()
                 .and_time(chrono::naive::NaiveTime::from_hms(0, 0, 0))
                 .unwrap()
-                .checked_add_signed(chrono::Duration::minutes(
-                    rand::thread_rng().gen_range(0..=55),
-                ))
+                .checked_add_signed(chrono::Duration::minutes(rand::rng().random_range(0..=55)))
                 .unwrap(),
         );
     }
@@ -857,7 +855,7 @@ impl DeviceServer {
 
         index.update_if_needed().await;
 
-        self.devices.shuffle(&mut rand::thread_rng());
+        self.devices.shuffle(&mut rand::rng());
 
         for device in &mut self.devices {
             match device.process(device_infos, index).await {

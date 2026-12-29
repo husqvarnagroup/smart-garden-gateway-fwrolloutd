@@ -31,9 +31,9 @@ bytes = { version = "1.12.2", default-features = false }
 chrono = { version = "= 0.4.19", default-features = false, features = ["clock"] }
 futures = { version = "0.3.34", default-features = false, features = ["std"] }
 futures-util = { version = "0.3.34", default-features = false, features = ["std"] }
-gardenalog = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", default-features = false }
+gardenalog = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1", default-features = false }
 lazy_static = { version = "1.5.1", default-features = false }
-lwm2m = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", default-features = false }
+lwm2m = { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1", default-features = false }
 num-traits = { version = "0.2.19", default-features = false }
 rand = { version = "0.10.5", default-features = false, features = ["std", "std_rng", "thread_rng"] }
 # NOTE: reqwest 0.13 native-tls dependency needs log 0.4.27 or newer, which conflicts with the log pin
@@ -42,7 +42,7 @@ reqwest = { version = "0.12.28", default-features = false, features = ["native-t
 serde = { version = "1.0.230", default-features = false, features = ["derive", "std"] }
 serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
 serde_yaml = { version = "0.9.34", default-features = false }
-sg-ipc =  { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", default-features = false }
+sg-ipc =  { git = "https://github.com/husqvarnagroup/smart-garden-gateway-crates.git", branch = "gardena/lw/rust-1.94.1", default-features = false }
 tokio = { version = "1.55.1", default-features = false, features = ["fs", "io-util", "macros", "rt", "signal", "sync", "time"] }
 tracing = { version = "0.1.45", default-features = false, features = ["attributes", "std"] }
 url = { version = "2.5.9", default-features = false, features = ["serde", "std"] }
